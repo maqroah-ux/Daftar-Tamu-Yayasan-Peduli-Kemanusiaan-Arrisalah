@@ -14,7 +14,7 @@
   --bg:#f2f0ee;--side:#124103;--side-fg:#ffffff;--side-muted:#c5bebe;
   --surface:#ffffff;--fg:#1a1f19;--muted:#4f5650;--line:#c5bebe;
   --accent:#124103;--accent-fg:#ffffff;--hi:#e6e2e0;--hdr:#124103;--hdr-fg:#ffffff;
-  --danger:#8a2a22;--ok:#124103;
+  --danger:#8a2a22;--ok:#124103;--bar:#124103;--bar-fg:#ffffff;
   --display:"Poppins",system-ui,sans-serif;--body:"Poppins",system-ui,sans-serif;
   color-scheme:light;
 }
@@ -23,14 +23,14 @@
     --bg:#0c1510;--side:#041001;--side-fg:#eeece9;--side-muted:#c5bebe;
     --surface:#15231a;--fg:#eceee9;--muted:#c5bebe;--line:#2c3d31;
     --accent:#c5bebe;--accent-fg:#124103;--hi:#1d2c21;--hdr:#c5bebe;--hdr-fg:#124103;
-    --danger:#f0a095;--ok:#b8e0b0;color-scheme:dark;
+    --danger:#f0a095;--ok:#b8e0b0;--bar:#ffffff;--bar-fg:#124103;color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0c1510;--side:#041001;--side-fg:#eeece9;--side-muted:#c5bebe;
   --surface:#15231a;--fg:#eceee9;--muted:#c5bebe;--line:#2c3d31;
   --accent:#c5bebe;--accent-fg:#124103;--hi:#1d2c21;--hdr:#c5bebe;--hdr-fg:#124103;
-  --danger:#f0a095;--ok:#b8e0b0;color-scheme:dark;
+  --danger:#f0a095;--ok:#b8e0b0;--bar:#ffffff;--bar-fg:#124103;color-scheme:dark;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 var(--body)}
@@ -90,7 +90,7 @@ label{display:flex;flex-direction:column;gap:4px;font-weight:500;font-size:13px}
 .tablewrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
 table{border-collapse:collapse;width:100%;min-width:900px;font-size:13px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600;color:var(--hdr-fg);background:var(--hdr);white-space:nowrap}
+th{font-weight:600;color:var(--bar-fg);background:var(--bar);white-space:nowrap}
 tbody tr:nth-child(even) td{background:var(--hi)}
 tbody tr{transition:background-color .2s ease}
 tbody tr:hover td{background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
@@ -124,17 +124,17 @@ td.acts button{margin-right:4px}
 .pratinjau{margin:0;font-size:12px;color:var(--muted);min-height:1.2em}
 
 /* Dashboard admin */
-.admin-bar{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:14px;background:var(--accent);color:var(--accent-fg);border:1px solid var(--accent)}
+.admin-bar{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:14px;background:var(--bar);color:var(--bar-fg);border:1px solid var(--bar)}
 .admin-judul{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.admin-judul h2{margin:0;color:var(--accent-fg);font:600 18px var(--display)}
-.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--accent-fg);color:var(--accent)}
+.admin-judul h2{margin:0;color:var(--bar-fg);font:600 18px var(--display)}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--bar-fg);color:var(--bar)}
 .kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.kpi div{padding:12px;border-radius:12px;background:rgba(255,255,255,.12);display:flex;flex-direction:column;gap:2px;transition:transform .22s ease,background-color .22s ease}
-.kpi div:hover{transform:translateY(-3px);background:rgba(255,255,255,.2)}
+.kpi div{padding:12px;border-radius:12px;background:color-mix(in srgb,var(--bar-fg) 12%,transparent);display:flex;flex-direction:column;gap:2px;transition:transform .22s ease,background-color .22s ease}
+.kpi div:hover{transform:translateY(-3px);background:color-mix(in srgb,var(--bar-fg) 20%,transparent)}
 .kpi strong{font:700 22px var(--display);font-variant-numeric:tabular-nums}
 .kpi span{font-size:12px;opacity:.9}
-.admin-bar button{background:transparent;color:var(--accent-fg);border-color:rgba(255,255,255,.4)}
-.admin-bar button:hover:not(:disabled){background:rgba(255,255,255,.14);border-color:var(--accent-fg)}
+.admin-bar button{background:transparent;color:var(--bar-fg);border-color:color-mix(in srgb,var(--bar-fg) 40%,transparent)}
+.admin-bar button:hover:not(:disabled){background:color-mix(in srgb,var(--bar-fg) 14%,transparent);border-color:var(--bar-fg)}
 
 .tema-blok{position:fixed;top:calc(22px + env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:50;display:flex;align-items:center;padding:4px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 16px rgba(0,0,0,.12)}
 .tema{display:flex;gap:4px}
