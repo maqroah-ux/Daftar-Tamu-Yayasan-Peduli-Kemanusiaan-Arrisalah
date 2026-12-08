@@ -65,6 +65,7 @@ button.danger{color:var(--danger)}
 #status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--side-muted);margin-top:auto}
 #status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
 #status.bad::before{background:var(--danger)}
+.side .ikon-f{background:currentColor}
 
 .content{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:24px;padding-block:28px 48px;display:flex;flex-direction:column;gap:20px;min-width:0}
 h1{font:700 30px/1.2 var(--display);margin:0;text-wrap:balance}
@@ -79,12 +80,11 @@ h2{font:500 16px/1.3 var(--display);margin:0 0 14px;color:var(--accent)}
 .grid > *{min-width:0}
 .full{grid-column:1/-1}
 label{display:flex;flex-direction:column;gap:4px;font-weight:500;font-size:13px}
-label em,.flabel em{font-style:normal;color:var(--danger)}
 .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
 #msg{font-size:13px;color:var(--muted);min-height:1.2em}
 #msg.err{color:var(--danger)}
 #msg.ok{color:var(--ok)}
-.note{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:var(--hi);color:var(--fg);font-size:13px}
+.note{margin:0;padding:10px 12px;border-radius:10px;background:var(--hi);color:var(--fg);font-size:13px}
 .tablehead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
 #jumlah{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
 .tablewrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
@@ -103,17 +103,9 @@ td.acts button{margin-right:4px}
 .link:hover{text-decoration:underline}
 .empty{padding:28px 16px;text-align:center;color:var(--muted)}
 .empty strong{display:block;color:var(--fg);font:500 16px var(--display);margin-bottom:4px}
-.grid .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
 .flabel{font-weight:500;font-size:13px}
-.kalender-pilih{display:flex;gap:6px}
-.kal-btn{flex:1;padding:6px 10px;font-size:13px;border-radius:8px}
-.kal-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
-.hijri-grid{display:grid;grid-template-columns:90px minmax(0,1fr) 100px;gap:6px}
-.hijri-grid > *{min-width:0}
-.pratinjau{margin:0;font-size:12px;color:var(--muted);min-height:1.2em}
-
 .ikon-f{display:inline-block;width:15px;height:15px;margin-right:6px;vertical-align:-3px;background:var(--accent);-webkit-mask-image:var(--m);mask-image:var(--m);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
-.side .ikon-f{background:currentColor}
 .ikon-f.ik-excel,.ikon-f.ik-catat{width:18px;height:18px;margin-right:8px;vertical-align:-4px}
 .ik-nama{--m:url("ik-nama.png")}
 .ik-instansi{--m:url("ik-instansi.png")}
@@ -124,6 +116,25 @@ td.acts button{margin-right:4px}
 .ik-link{--m:url("ik-link.png")}
 .ik-excel{--m:url("ik-excel.png")}
 .ik-catat{--m:url("ik-catat.png")}
+.kalender-pilih{display:flex;gap:6px}
+.kal-btn{flex:1;padding:6px 10px;font-size:13px;border-radius:8px}
+.kal-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.hijri-grid{display:grid;grid-template-columns:90px minmax(0,1fr) 100px;gap:6px}
+.hijri-grid > *{min-width:0}
+.pratinjau{margin:0;font-size:12px;color:var(--muted);min-height:1.2em}
+
+/* Dashboard admin */
+.admin-bar{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:14px;background:var(--accent);color:var(--accent-fg);border:1px solid var(--accent)}
+.admin-judul{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.admin-judul h2{margin:0;color:var(--accent-fg);font:600 18px var(--display)}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--accent-fg);color:var(--accent)}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi div{padding:12px;border-radius:12px;background:rgba(255,255,255,.12);display:flex;flex-direction:column;gap:2px;transition:transform .22s ease,background-color .22s ease}
+.kpi div:hover{transform:translateY(-3px);background:rgba(255,255,255,.2)}
+.kpi strong{font:700 22px var(--display);font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;opacity:.9}
+.admin-bar button{background:transparent;color:var(--accent-fg);border-color:rgba(255,255,255,.4)}
+.admin-bar button:hover:not(:disabled){background:rgba(255,255,255,.14);border-color:var(--accent-fg)}
 
 .tema-blok{position:fixed;top:calc(22px + env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:50;display:flex;align-items:center;padding:4px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 16px rgba(0,0,0,.12)}
 .tema{display:flex;gap:4px}
@@ -134,12 +145,12 @@ td.acts button{margin-right:4px}
 .ikon-gelap{-webkit-mask-image:url("ikon-gelap.png");mask-image:url("ikon-gelap.png")}
 .ikon-terang{-webkit-mask-image:url("ikon-terang.png");mask-image:url("ikon-terang.png")}
 
-.gerbang{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,16,8,.6)}
-.gerbang-kotak{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:22px;width:min(380px,100%);display:flex;flex-direction:column;gap:14px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
-.gerbang-kotak h2{margin:0;font:600 18px var(--display);color:var(--accent)}
-.gerbang-aksi{display:flex;gap:8px}
-.gerbang-aksi button{flex:1}
-.gerbang-msg{margin:0;font-size:13px;color:var(--danger);min-height:1.2em}
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,16,8,.6)}
+.modal-kotak{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:22px;width:min(380px,100%);display:flex;flex-direction:column;gap:14px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.modal-kotak h2{margin:0;font:600 18px var(--display);color:var(--accent)}
+.modal-aksi{display:flex;gap:8px}
+.modal-aksi button{flex:1}
+.modal-msg{margin:0;font-size:13px;color:var(--danger);min-height:1.2em}
 
 @media (max-width:820px){
   .shell{grid-template-columns:minmax(0,1fr)}
@@ -149,32 +160,28 @@ td.acts button{margin-right:4px}
   #status{margin-top:0;width:100%}
   .content{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
   .grid{grid-template-columns:minmax(0,1fr)}
+  .kpi{grid-template-columns:minmax(0,1fr)}
   .tema-blok{position:static;margin:0 0 8px}
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
-  button:hover:not(:disabled),.card:hover,.angka:hover{transform:none}
+  button:hover:not(:disabled),.card:hover,.angka:hover,.kpi div:hover{transform:none}
 }
 </style>
 </head>
 <body>
 
-<div class="gerbang" id="gerbang" role="dialog" aria-modal="true" aria-labelledby="gerbang-judul">
-  <div class="gerbang-kotak">
-    <h2 id="gerbang-judul">Masuk sebagai?</h2>
-    <div id="gerbang-pilih" class="gerbang-aksi">
-      <button type="button" class="primary" id="pilihAdmin">Admin</button>
-      <button type="button" id="pilihPengunjung">Pengunjung</button>
+<!-- Modal password admin -->
+<div class="modal" id="modalAdmin" hidden role="dialog" aria-modal="true" aria-labelledby="modal-judul">
+  <form class="modal-kotak" id="formSandi">
+    <h2 id="modal-judul">Masuk sebagai admin</h2>
+    <label><span>Password admin</span><input id="sandi-input" type="password" autocomplete="current-password" required></label>
+    <div class="modal-aksi">
+      <button type="submit" class="primary">Masuk</button>
+      <button type="button" id="sandiBatal">Batal</button>
     </div>
-    <form id="gerbang-sandi" hidden>
-      <label><span>Password admin</span><input id="sandi-input" type="password" autocomplete="current-password" required></label>
-      <div class="gerbang-aksi">
-        <button type="submit" class="primary">Masuk</button>
-        <button type="button" id="sandiBatal">Kembali</button>
-      </div>
-    </form>
-    <p id="gerbang-msg" class="gerbang-msg" role="status"></p>
-  </div>
+    <p id="modal-msg" class="modal-msg" role="status"></p>
+  </form>
 </div>
 
 <div class="tema-blok" role="group" aria-label="Pilih tema tampilan">
@@ -191,13 +198,26 @@ td.acts button{margin-right:4px}
       <p class="subjudul">Kantor Administrasi dan Pelayanan Bagian HUMAS</p>
     </div>
 
+    <!-- Dashboard admin (hanya tampil setelah login admin) -->
+    <section class="admin-bar" id="adminBar" hidden aria-labelledby="judul-admin">
+      <div class="admin-judul">
+        <h2 id="judul-admin">Dashboard Admin</h2>
+        <span class="badge">Mode admin</span>
+      </div>
+      <div class="kpi">
+        <div><strong id="kpiTotal">0</strong><span>Total tamu</span></div>
+        <div><strong id="kpiHariIni">0</strong><span>Tamu hari ini</span></div>
+        <div><strong id="kpiBulanIni">0</strong><span>Tamu bulan ini</span></div>
+      </div>
+    </section>
+
     <div class="toprow">
       <input class="cari" id="cari" type="search" placeholder="Cari nama, instansi, atau tujuan" autocomplete="off" aria-label="Cari tamu">
       <input class="tgl" id="filterTgl" type="date" aria-label="Filter tanggal kunjungan">
       <button type="button" id="hapusFilter" class="small">Hapus filter</button>
     </div>
 
-    <section class="card" id="cardForm" aria-labelledby="judul-form">
+    <section class="card" id="cardForm" aria-labelledby="judul-form" hidden>
       <h2 id="judul-form">Catat tamu</h2>
       <form id="form" novalidate>
         <div class="grid">
@@ -247,7 +267,7 @@ td.acts button{margin-right:4px}
           <thead>
             <tr>
               <th>Tanggal</th><th>Nama</th><th>Instansi</th><th>Nomor HP</th><th>Email</th>
-              <th>Tujuan kunjungan</th><th>Dokumentasi</th><th id="thAksi">Aksi</th>
+              <th>Tujuan kunjungan</th><th>Dokumentasi</th><th id="thAksi" hidden>Aksi</th>
             </tr>
           </thead>
           <tbody id="tbody"></tbody>
@@ -255,7 +275,7 @@ td.acts button{margin-right:4px}
       </div>
       <div id="kosong" class="empty" hidden>
         <strong>Belum ada tamu tercatat</strong>
-        <span id="kosongAksi">Isi formulir di atas lalu tekan “Simpan tamu”.</span>
+        <span id="kosongAksi"></span>
       </div>
     </section>
   </main>
@@ -271,8 +291,10 @@ td.acts button{margin-right:4px}
     </div>
     <div class="blok">
       <p class="label">Aksi</p>
+      <button type="button" id="btnMasuk" class="primary">Masuk sebagai admin</button>
       <button type="button" id="btnCatat" class="primary" hidden><i class="ikon-f ik-catat" aria-hidden="true"></i>Catat tamu</button>
       <button type="button" id="salin"><i class="ikon-f ik-excel" aria-hidden="true"></i>Salin tabel ke Excel</button>
+      <button type="button" id="btnKeluar" hidden>Keluar dari admin</button>
     </div>
     <div id="status">Memuat…</div>
   </aside>
@@ -406,8 +428,14 @@ function render() {
   }
   $('jumlah').textContent = `${daftar.length} dari ${rows.length} tamu`;
   $('kosong').hidden = !sudahMuat || rows.length > 0;
+  const hari = hariIni(), bulan = hari.slice(0, 7);
+  const jumlahHariIni = rows.filter(r => r.tanggal === hari).length;
+  const jumlahBulanIni = rows.filter(r => (r.tanggal || '').startsWith(bulan)).length;
   $('totalTamu').textContent = rows.length;
-  $('tamuHariIni').textContent = rows.filter(r => r.tanggal === hariIni()).length;
+  $('tamuHariIni').textContent = jumlahHariIni;
+  $('kpiTotal').textContent = rows.length;
+  $('kpiHariIni').textContent = jumlahHariIni;
+  $('kpiBulanIni').textContent = jumlahBulanIni;
 }
 
 // ====== KOMUNIKASI DENGAN GOOGLE SHEET ======
@@ -477,7 +505,7 @@ async function salinTabel() {
   pesan.hidden = false;
 }
 
-// ====== GERBANG MASUK & SESI 24 JAM ======
+// ====== SESI ADMIN 24 JAM ======
 function sesiAktif() {
   try {
     const s = JSON.parse(localStorage.getItem(KUNCI_SESI) || 'null');
@@ -487,27 +515,55 @@ function sesiAktif() {
 function simpanSesi(s) {
   try { localStorage.setItem(KUNCI_SESI, JSON.stringify({sandi: s, sampai: Date.now() + 24 * 3600 * 1000})); } catch (e) {}
 }
-function tutupGerbang() { $('gerbang').hidden = true; }
-function aktifkanEdit() {
-  bisaUbah = true;
-  $('cardForm').hidden = false;
-  $('baca').hidden = true;
-  $('thAksi').hidden = false;
-  $('btnCatat').hidden = false;
-  $('kosongAksi').textContent = 'Isi formulir di atas lalu tekan “Simpan tamu”. Data akan langsung terlihat oleh rekan lain.';
-  tutupGerbang();
+function hapusSesi() {
+  try { localStorage.removeItem(KUNCI_SESI); } catch (e) {}
+}
+
+// ====== MODE: PENGUNJUNG / ADMIN ======
+function terapkanMode() {
+  const admin = bisaUbah;
+  document.body.classList.toggle('mode-admin', admin);
+  $('adminBar').hidden = !admin;
+  $('cardForm').hidden = !admin;
+  $('thAksi').hidden = !admin;
+  $('btnCatat').hidden = !admin;
+  $('btnKeluar').hidden = !admin;
+  $('btnMasuk').hidden = admin;
+  $('baca').hidden = admin;
+  $('baca').textContent = 'Anda melihat data sebagai pengunjung. Untuk menambah atau mengubah data, masuk sebagai admin.';
+  $('kosongAksi').textContent = admin
+    ? 'Isi formulir di atas lalu tekan “Simpan tamu”. Data langsung terlihat oleh rekan lain.'
+    : 'Belum ada data yang dicatat.';
   render();
 }
-function modeBacaSaja() {
+function masukAdmin(pw) {
+  sandi = pw;
+  bisaUbah = true;
+  kosongkanForm();
+  terapkanMode();
+  $('cardForm').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function keluarAdmin() {
+  sandi = '';
   bisaUbah = false;
-  $('cardForm').hidden = true;
-  $('baca').textContent = 'Anda hanya bisa melihat data. Hanya admin yang dapat menambah atau mengubah data.';
-  $('baca').hidden = false;
-  $('thAksi').hidden = true;
-  $('btnCatat').hidden = true;
-  $('kosongAksi').textContent = 'Belum ada data yang dicatat admin.';
-  tutupGerbang();
-  render();
+  editId = null;
+  hapusId = null;
+  hapusSesi();
+  setMsg('');
+  terapkanMode();
+}
+
+// ====== MODAL PASSWORD ======
+function bukaModal() {
+  $('modalAdmin').hidden = false;
+  $('modal-msg').textContent = '';
+  $('sandi-input').value = '';
+  $('sandi-input').focus();
+}
+function tutupModal() {
+  $('modalAdmin').hidden = true;
+  $('sandi-input').value = '';
+  $('modal-msg').textContent = '';
 }
 
 // ====== INISIALISASI ======
@@ -528,41 +584,42 @@ $('filterTgl').addEventListener('input', render);
 $('hapusFilter').addEventListener('click', () => { $('cari').value = ''; $('filterTgl').value = ''; render(); });
 $('salin').addEventListener('click', salinTabel);
 $('btnCatat').addEventListener('click', () => { kosongkanForm(); $('cardForm').scrollIntoView({behavior: 'smooth', block: 'start'}); $('f-nama').focus(); });
+$('btnKeluar').addEventListener('click', keluarAdmin);
 document.querySelectorAll('.kal-btn').forEach(b => b.addEventListener('click', () => setKalender(b.dataset.kal)));
 ['f-tanggal', 'h-hari', 'h-bulan', 'h-tahun'].forEach(id => $(id).addEventListener('input', perbaruiPratinjau));
 
-$('pilihAdmin').addEventListener('click', () => {
+// Tombol masuk admin: pakai sesi yang masih aktif, jika tidak ada tampilkan modal password
+$('btnMasuk').addEventListener('click', () => {
   const s = sesiAktif();
-  if (s) { sandi = s; aktifkanEdit(); return; }
-  $('gerbang-pilih').hidden = true;
-  $('gerbang-sandi').hidden = false;
-  $('sandi-input').focus();
+  if (s) { masukAdmin(s); return; }
+  bukaModal();
 });
-$('pilihPengunjung').addEventListener('click', modeBacaSaja);
-$('sandiBatal').addEventListener('click', () => {
-  $('gerbang-sandi').hidden = true;
-  $('gerbang-pilih').hidden = false;
-  $('sandi-input').value = '';
-  $('gerbang-msg').textContent = '';
-});
-$('gerbang-sandi').addEventListener('submit', async e => {
+$('sandiBatal').addEventListener('click', tutupModal);
+$('modalAdmin').addEventListener('click', e => { if (e.target === $('modalAdmin')) tutupModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modalAdmin').hidden) tutupModal(); });
+
+$('formSandi').addEventListener('submit', async e => {
   e.preventDefault();
-  sandi = $('sandi-input').value;
-  $('gerbang-msg').textContent = 'Memeriksa password…';
+  const pw = $('sandi-input').value;
+  $('modal-msg').textContent = 'Memeriksa password…';
   try {
+    sandi = pw;
     await kirim('cek');
-    simpanSesi(sandi);
-    $('sandi-input').value = '';
-    $('gerbang-msg').textContent = '';
-    aktifkanEdit();
+    simpanSesi(pw);
+    tutupModal();
+    masukAdmin(pw);
   } catch (err) {
-    $('gerbang-msg').textContent = 'Password salah. Coba lagi.';
+    sandi = '';
+    const kode = err && err.message;
+    $('modal-msg').textContent = kode === 'SANDI_SALAH'
+      ? 'Password salah. Coba lagi.'
+      : 'Tidak tersambung ke server (' + (kode || 'error') + '). Periksa API_URL dan deployment Apps Script.';
     $('sandi-input').select();
   }
 });
 
-setKalender('masehi');
-kosongkanForm();
+// Tampilan awal: pengunjung (langsung menampilkan data, tanpa gerbang)
+terapkanMode();
 muat().catch(() => setStatus('Data belum bisa dimuat. Periksa koneksi.', true));
 setInterval(() => muat().catch(() => {}), 30000);
 </script>
