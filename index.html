@@ -99,6 +99,8 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 td.acts{white-space:nowrap}
 td.acts button{margin-right:4px}
 .sub{color:var(--muted);font-size:12px;margin-top:2px}
+.tgl-masehi{font-weight:700}
+.tgl-hijri{font-weight:300;font-size:12px;color:var(--muted);margin-top:2px}
 .link{color:var(--accent);font-weight:500}
 .link:hover{text-decoration:underline}
 .empty{padding:28px 16px;text-align:center;color:var(--muted)}
@@ -396,10 +398,25 @@ function ambilDaftar() {
     .sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || '') || (a.nama || '').localeCompare(b.nama || ''));
 }
 function tulis(text, cls) { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text || '–'; return td; }
+// Menyeragamkan tanggal dari Sheet (bisa berupa YYYY-MM-DD atau teks Date panjang) menjadi YYYY-MM-DD
+function normalTanggal(v) {
+  if (!v) return '';
+  if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+  const d = new Date(v);
+  if (isNaN(d)) return v;
+  return d.toLocaleDateString('sv-SE', {timeZone: 'Asia/Jakarta'});
+}
+function formatTanggal(iso) {
+  try { return new Date(iso + 'T00:00:00+07:00').toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric', timeZone:'Asia/Jakarta'}); }
+  catch (e) { return iso; }
+}
 function tglCell(r) {
   const td = document.createElement('td'); td.className = 'num';
-  td.textContent = r.tanggal || '–';
-  if (r.tanggal) { const s = document.createElement('div'); s.className = 'sub'; s.textContent = teksHijri(r.tanggal); td.append(s); }
+  const iso = normalTanggal(r.tanggal);
+  if (!iso) { td.textContent = '–'; return td; }
+  const masehi = document.createElement('div'); masehi.className = 'tgl-masehi'; masehi.textContent = formatTanggal(iso);
+  const hijri = document.createElement('div'); hijri.className = 'tgl-hijri'; hijri.textContent = teksHijri(iso);
+  td.append(masehi, hijri);
   return td;
 }
 function render() {
