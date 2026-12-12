@@ -148,9 +148,9 @@ td.acts button{margin-inline-end:4px}
 .kartu-sub{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 .kartu-baris{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
 .kartu-baris > div{overflow-wrap:anywhere;display:flex;gap:8px;align-items:flex-start}
-.kartu .ikon-f{background:var(--muted);width:15px;height:15px;margin:0;flex:none;vertical-align:baseline}
+.kartu .ikon-f{background:var(--muted);width:15px;height:15px;margin:0;margin-inline-end:8px;flex:none;vertical-align:baseline}
 .kartu h3 .ikon-f{background:var(--accent)}
-.kartu .chip .ikon-f{background:var(--muted);margin-inline-end:6px}
+.kartu .chip .ikon-f{background:var(--muted);margin-inline-end:8px}
 .kartu-baris .tgl-masehi{color:var(--fg)}
 .kartu-kaki{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--line)}
 .kartu-atas .aksi{display:flex;gap:6px;margin-inline-start:auto;align-items:center}
@@ -393,7 +393,7 @@ const KAMUS = {
     ringkasan: 'Ringkasan', aksi: 'Aksi', total_tamu: 'Total tamu', tamu_hari_ini: 'Tamu hari ini',
     btn_masuk: 'Masuk sebagai admin', btn_catat: 'Catat tamu', btn_salin: 'Salin tabel ke Excel', btn_keluar: 'Keluar dari admin',
     modal_judul: 'Masuk sebagai admin', pw_label: 'Password admin', btn_masuk_modal: 'Masuk', btn_batal: 'Batal',
-    ubah: 'Ubah', hapus: 'Hapus', yakin_hapus: 'Yakin hapus?', buka_file: 'Buka file',
+    ubah: 'Ubah', hapus: 'Hapus', yakin_hapus: 'Yakin hapus?', buka_file: 'File dokumentasi',
     sf_memuat: 'Memuat…', sf_sinkron: 'Tersinkron • {n} tamu', sf_gagal: 'Data belum bisa dimuat. Periksa koneksi.',
     jumlah: '{n} dari {m} tamu',
     m_nama_wajib: 'Nama wajib diisi.',
@@ -435,7 +435,7 @@ const KAMUS = {
     ringkasan: 'الملخص', aksi: 'الإجراءات', total_tamu: 'إجمالي الضيوف', tamu_hari_ini: 'ضيوف اليوم',
     btn_masuk: 'الدخول كمشرف', btn_catat: 'تسجيل ضيف', btn_salin: 'نسخ الجدول إلى Excel', btn_keluar: 'الخروج من وضع المشرف',
     modal_judul: 'الدخول كمشرف', pw_label: 'كلمة مرور المشرف', btn_masuk_modal: 'دخول', btn_batal: 'إلغاء',
-    ubah: 'تعديل', hapus: 'حذف', yakin_hapus: 'متأكد من الحذف؟', buka_file: 'فتح الملف',
+    ubah: 'تعديل', hapus: 'حذف', yakin_hapus: 'متأكد من الحذف؟', buka_file: 'ملف التوثيق',
     sf_memuat: 'جارٍ التحميل…', sf_sinkron: 'متزامن • {n} ضيف', sf_gagal: 'تعذر تحميل البيانات. تحقق من الاتصال.',
     jumlah: '{n} من {m} ضيف',
     m_nama_wajib: 'الاسم مطلوب.',
@@ -643,7 +643,7 @@ function buatKartu(r) {
   const status = document.createElement('span');
   status.className = 'pill pill-status ' + (punya ? 'pill-ok' : 'pill-netral');
   status.textContent = punya ? t('dok_ada') : t('dok_tidak');
-  atas.append(status);
+  if (!punya) atas.append(status);
 
   // Judul dan instansi
   const judul = document.createElement('h3'); judul.append(ikonEl('ik-nama'), namaTampil(r) || '–');
