@@ -281,9 +281,11 @@ td.acts button{margin-inline-end:4px}
           <label><span><i class="ikon-f ik-nama" aria-hidden="true"></i><span data-i18n="f_nama"></span> <em>*</em></span><input id="f-nama" autocomplete="off" required></label>
           <label><span><i class="ikon-f ik-nama" aria-hidden="true"></i><span data-i18n="f_nama_ar"></span></span><input id="f-nama_ar" dir="rtl" autocomplete="off"></label>
           <label><span><i class="ikon-f ik-instansi" aria-hidden="true"></i><span data-i18n="f_instansi"></span></span><input id="f-instansi" autocomplete="off"></label>
+          <label><span><i class="ikon-f ik-instansi" aria-hidden="true"></i><span data-i18n="f_instansi_ar"></span></span><input id="f-instansi_ar" dir="rtl" autocomplete="off"></label>
           <label><span><i class="ikon-f ik-hp" aria-hidden="true"></i><span data-i18n="f_hp"></span></span><input id="f-hp" type="tel" inputmode="tel" autocomplete="off"></label>
           <label><span><i class="ikon-f ik-email" aria-hidden="true"></i><span data-i18n="f_email"></span></span><input id="f-email" type="email" autocomplete="off"></label>
           <label><span><i class="ikon-f ik-tujuan" aria-hidden="true"></i><span data-i18n="f_tujuan"></span></span><input id="f-tujuan" autocomplete="off"></label>
+          <label><span><i class="ikon-f ik-tujuan" aria-hidden="true"></i><span data-i18n="f_tujuan_ar"></span></span><input id="f-tujuan_ar" dir="rtl" autocomplete="off"></label>
           <div class="field">
             <span class="flabel"><i class="ikon-f ik-tanggal" aria-hidden="true"></i><span data-i18n="f_tanggal"></span></span>
             <div class="kalender-pilih" role="group" data-i18n-aria="aria_kal">
@@ -362,7 +364,7 @@ td.acts button{margin-inline-end:4px}
 // ====== KONFIGURASI ======
 const API_URL = 'https://script.google.com/macros/s/AKfycby-tp2jvmFIF63WrqH0BZKz-Q-WaOcxM2DY5w75W-DBPiGHYEXXulv5Yp1JVbqf-Y9Q9Q/exec';
 const KUNCI_SESI = 'rekap-admin-sesi';
-const KOLOM = ['nama', 'nama_ar', 'instansi', 'hp', 'email', 'tujuan', 'tanggal', 'dokumentasi'];
+const KOLOM = ['nama', 'nama_ar', 'instansi', 'instansi_ar', 'hp', 'email', 'tujuan', 'tujuan_ar', 'tanggal', 'dokumentasi'];
 const fmtHijri = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {day:'numeric', month:'numeric', year:'numeric', timeZone:'UTC'});
 
 // ====== KAMUS TEKS ======
@@ -378,7 +380,7 @@ const KAMUS = {
     cari_ph: 'Cari nama, instansi, atau tujuan', cari_aria: 'Cari tamu', filter_aria: 'Filter tanggal kunjungan',
     hapus_filter: 'Hapus filter',
     form_judul: 'Catat tamu',
-    f_nama: 'Nama', f_nama_ar: 'Nama dalam bahasa Arab', f_instansi: 'Instansi', f_hp: 'Nomor HP', f_email: 'Email', f_tujuan: 'Tujuan kunjungan',
+    f_nama: 'Nama', f_nama_ar: 'Nama dalam bahasa Arab', f_instansi: 'Instansi', f_instansi_ar: 'Instansi dalam bahasa Arab', f_hp: 'Nomor HP', f_email: 'Email', f_tujuan: 'Tujuan kunjungan', f_tujuan_ar: 'Tujuan kunjungan dalam bahasa Arab',
     f_tanggal: 'Tanggal kunjungan', kal_masehi: 'Masehi', kal_hijriah: 'Hijriah', aria_kal: 'Pilih jenis kalender',
     aria_tgl_masehi: 'Tanggal Masehi', aria_hari: 'Hari Hijriah', aria_bulan: 'Bulan Hijriah', aria_tahun: 'Tahun Hijriah',
     ph_hari: 'Hari', ph_tahun: 'Tahun',
@@ -420,7 +422,7 @@ const KAMUS = {
     cari_ph: 'ابحث بالاسم أو الجهة أو الغرض', cari_aria: 'البحث عن ضيف', filter_aria: 'تصفية حسب تاريخ الزيارة',
     hapus_filter: 'مسح التصفية',
     form_judul: 'تسجيل ضيف',
-    f_nama: 'الاسم', f_nama_ar: 'الاسم بالعربية', f_instansi: 'الجهة', f_hp: 'رقم الجوال', f_email: 'البريد الإلكتروني', f_tujuan: 'غرض الزيارة',
+    f_nama: 'الاسم', f_nama_ar: 'الاسم بالعربية', f_instansi: 'الجهة', f_instansi_ar: 'الجهة بالعربية', f_hp: 'رقم الجوال', f_email: 'البريد الإلكتروني', f_tujuan: 'غرض الزيارة', f_tujuan_ar: 'غرض الزيارة بالعربية',
     f_tanggal: 'تاريخ الزيارة', kal_masehi: 'ميلادي', kal_hijriah: 'هجري', aria_kal: 'اختيار نوع التقويم',
     aria_tgl_masehi: 'التاريخ الميلادي', aria_hari: 'اليوم الهجري', aria_bulan: 'الشهر الهجري', aria_tahun: 'السنة الهجرية',
     ph_hari: 'اليوم', ph_tahun: 'السنة',
@@ -563,9 +565,11 @@ function ambilDaftar() {
   const tgl = $('filterTgl').value;
   return rows
     .filter(r => (!tgl || r.tanggal === tgl) &&
-      (!q || [r.nama, r.nama_ar, r.instansi, r.tujuan].some(v => (v || '').toLowerCase().includes(q))))
+      (!q || [r.nama, r.nama_ar, r.instansi, r.instansi_ar, r.tujuan, r.tujuan_ar].some(v => (v || '').toLowerCase().includes(q))))
     .sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || '') || (a.nama || '').localeCompare(b.nama || ''));
 }
+function instansiTampil(r) { return bahasa === 'ar' ? (r.instansi_ar || r.instansi) : r.instansi; }
+function tujuanTampil(r) { return bahasa === 'ar' ? (r.tujuan_ar || r.tujuan) : r.tujuan; }
 // Nama yang tampil mengikuti bahasa halaman
 function namaTampil(r) {
   return bahasa === 'ar' ? (r.nama_ar || r.nama) : r.nama;
@@ -591,7 +595,7 @@ function render() {
       const a = document.createElement('a'); a.href = r.dokumentasi; a.target = '_blank'; a.rel = 'noopener'; a.className = 'link'; a.textContent = t('buka_file');
       tdDok.append(a);
     } else tdDok.textContent = r.dokumentasi || '–';
-    tr.append(tglCell(r), tulis(namaTampil(r)), tulis(r.instansi), tulis(r.hp, 'num'), tulis(r.email), tulis(r.tujuan), tdDok);
+    tr.append(tglCell(r), tulis(namaTampil(r)), tulis(instansiTampil(r)), tulis(r.hp, 'num'), tulis(r.email), tulis(tujuanTampil(r)), tdDok);
     if (bisaUbah) {
       const tdAksi = document.createElement('td'); tdAksi.className = 'acts';
       const ubah = document.createElement('button'); ubah.type = 'button'; ubah.className = 'small'; ubah.textContent = t('ubah');
@@ -639,7 +643,7 @@ function buatKartu(r) {
 
   // Baris atas: tujuan (kiri) dan status dokumentasi (kanan)
   const atas = document.createElement('div'); atas.className = 'kartu-atas';
-  if (r.tujuan) { const c = document.createElement('span'); c.className = 'chip'; c.append(ikonEl('ik-tujuan'), r.tujuan); atas.append(c); }
+  if (tujuanTampil(r)) { const c = document.createElement('span'); c.className = 'chip'; c.append(ikonEl('ik-tujuan'), tujuanTampil(r)); atas.append(c); }
   const status = document.createElement('span');
   status.className = 'pill pill-status ' + (punya ? 'pill-ok' : 'pill-netral');
   status.textContent = punya ? t('dok_ada') : t('dok_tidak');
@@ -647,7 +651,7 @@ function buatKartu(r) {
 
   // Judul dan instansi
   const judul = document.createElement('h3'); judul.append(ikonEl('ik-nama'), namaTampil(r) || '–');
-  const sub = document.createElement('div'); sub.className = 'kartu-sub'; sub.append(ikonEl('ik-instansi'), r.instansi || '–');
+  const sub = document.createElement('div'); sub.className = 'kartu-sub'; sub.append(ikonEl('ik-instansi'), instansiTampil(r) || '–');
   const garis = document.createElement('div'); garis.className = 'kartu-garis';
 
   // Tanggal Masehi (kiri) dan Hijriah (kanan)
@@ -753,7 +757,7 @@ async function salinTabel() {
   const daftar = ambilDaftar();
   const header = [t('th_tanggal'), t('th_nama'), t('th_instansi'), t('th_hp'), t('th_email'), t('th_tujuan'), t('th_dok')];
   const baris = [header.join('\t')];
-  for (const r of daftar) baris.push([r.tanggal, namaTampil(r), r.instansi, r.hp, r.email, r.tujuan, r.dokumentasi].map(v => (v || '').replace(/\s+/g, ' ')).join('\t'));
+  for (const r of daftar) baris.push([r.tanggal, namaTampil(r), instansiTampil(r), r.hp, r.email, tujuanTampil(r), r.dokumentasi].map(v => (v || '').replace(/\s+/g, ' ')).join('\t'));
   const pesan = $('salinMsg');
   try {
     await navigator.clipboard.writeText(baris.join('\n'));
