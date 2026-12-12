@@ -132,6 +132,44 @@ td.acts button{margin-inline-end:4px}
 .hijri-grid > *{min-width:0}
 .pratinjau{margin:0;font-size:12px;color:var(--muted);min-height:1.2em}
 
+/* Pilihan tampilan tabel / kartu */
+.tampilan{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.tampilan button{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;font-size:13px;border:1px solid transparent;background:transparent;color:var(--fg)}
+.tampilan button:hover:not(:disabled){background:var(--hi);box-shadow:none}
+.tampilan button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+
+/* Tampilan kartu */
+.kartu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.kartu{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);min-width:0;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.kartu:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(18,65,3,.14);border-color:var(--accent)}
+.kartu-atas{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--muted);background:var(--hi);max-width:100%;overflow-wrap:anywhere}
+.kartu h3{margin:0;font:600 17px/1.4 var(--display);color:var(--fg);overflow-wrap:anywhere}
+.kartu-sub{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.kartu-baris{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.kartu-baris > div{overflow-wrap:anywhere;display:flex;gap:8px;align-items:flex-start}
+.kartu .ikon-f{background:var(--muted);width:15px;height:15px;margin:0;flex:none;vertical-align:baseline}
+.kartu h3 .ikon-f{background:var(--accent)}
+.kartu .chip .ikon-f{background:var(--muted);margin-inline-end:6px}
+.kartu-baris .tgl-masehi{color:var(--fg)}
+.kartu-kaki{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--line)}
+.kartu-atas .aksi{display:flex;gap:6px;margin-inline-start:auto;align-items:center}
+
+/* Gaya kartu: pill, garis pemisah, dan tautan */
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--muted);white-space:nowrap;max-width:100%}
+.kartu-atas .pill{margin-inline-start:auto}
+.pill-ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.pill-netral{background:var(--hi)}
+.pill-status{font-weight:500;padding:4px 12px;line-height:1.3;font-size:12px}
+.pill-status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.pill-hijri{font-weight:300;color:var(--fg);background:var(--hi)}
+.kartu-garis{height:1px;background:var(--line)}
+.kartu-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.kartu-meta > div{display:flex;gap:8px;align-items:flex-start;min-width:0}
+.kartu-link{margin-inline-start:auto;display:inline-flex;align-items:center;font-weight:500}
+.kartu-kaki{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:10px;border-top:1px solid var(--line);margin-top:auto}
+.kartu-kaki .aksi{display:flex;gap:6px;flex-wrap:wrap}
+
 /* Dashboard admin */
 .admin-bar{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:14px;background:var(--bar);color:var(--bar-fg);border:1px solid var(--bar)}
 .admin-judul{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
@@ -274,10 +312,14 @@ td.acts button{margin-inline-end:4px}
       <div class="tablehead">
         <h2 id="judul-rekap" style="margin:0" data-i18n="rekap"></h2>
         <span id="jumlah"></span>
+        <div class="tampilan" role="group" data-i18n-aria="tampilan_aria">
+          <button type="button" data-tampilan="tabel" aria-pressed="true" data-i18n="tampilan_tabel"></button>
+          <button type="button" data-tampilan="kartu" aria-pressed="false" data-i18n="tampilan_kartu"></button>
+        </div>
       </div>
       <p id="baca" class="note" hidden></p>
       <p id="salinMsg" class="empty" hidden style="padding:0 0 10px;text-align:start"></p>
-      <div class="tablewrap">
+      <div class="tablewrap" id="tablewrap">
         <table>
           <thead>
             <tr>
@@ -288,6 +330,7 @@ td.acts button{margin-inline-end:4px}
           <tbody id="tbody"></tbody>
         </table>
       </div>
+      <div id="kartuWrap" class="kartu-grid" hidden></div>
       <div id="kosong" class="empty" hidden>
         <strong data-i18n="kosong_judul"></strong>
         <span id="kosongAksi"></span>
@@ -341,7 +384,7 @@ const KAMUS = {
     ph_hari: 'Hari', ph_tahun: 'Tahun',
     f_dokumentasi: 'Link file dokumentasi', ph_url: 'https://…',
     simpan: 'Simpan tamu', perbarui: 'Perbarui tamu', batal_ubah: 'Batal ubah',
-    rekap: 'Rekap', th_aksi: 'Aksi', th_tanggal: 'Tanggal', th_nama: 'Nama', th_instansi: 'Instansi',
+    dok_ada: 'Ada dokumentasi', dok_tidak: 'Tanpa dokumentasi', rekap: 'Rekap', tampilan_aria: 'Pilih tampilan', tampilan_tabel: 'Tabel', tampilan_kartu: 'Kartu', th_aksi: 'Aksi', th_tanggal: 'Tanggal', th_nama: 'Nama', th_instansi: 'Instansi',
     th_hp: 'Nomor HP', th_email: 'Email', th_tujuan: 'Tujuan kunjungan', th_dok: 'Dokumentasi',
     kosong_judul: 'Belum ada tamu tercatat',
     kosong_admin: 'Isi formulir di atas lalu tekan “Simpan tamu”. Data langsung terlihat oleh rekan lain.',
@@ -383,7 +426,7 @@ const KAMUS = {
     ph_hari: 'اليوم', ph_tahun: 'السنة',
     f_dokumentasi: 'رابط ملف التوثيق', ph_url: 'https://…',
     simpan: 'حفظ الضيف', perbarui: 'تحديث الضيف', batal_ubah: 'إلغاء التعديل',
-    rekap: 'السجل', th_aksi: 'الإجراءات', th_tanggal: 'التاريخ', th_nama: 'الاسم', th_instansi: 'الجهة',
+    dok_ada: 'يوجد توثيق', dok_tidak: 'بدون توثيق', rekap: 'السجل', tampilan_aria: 'اختيار العرض', tampilan_tabel: 'جدول', tampilan_kartu: 'بطاقات', th_aksi: 'الإجراءات', th_tanggal: 'التاريخ', th_nama: 'الاسم', th_instansi: 'الجهة',
     th_hp: 'رقم الجوال', th_email: 'البريد الإلكتروني', th_tujuan: 'غرض الزيارة', th_dok: 'التوثيق',
     kosong_judul: 'لا يوجد ضيوف مسجلون بعد',
     kosong_admin: 'املأ النموذج أعلاه ثم اضغط «حفظ الضيف». ستظهر البيانات مباشرةً لبقية الزملاء.',
@@ -413,6 +456,7 @@ const KAMUS = {
 let bahasa = 'id';
 let rows = [], bisaUbah = false, sandi = '', editId = null;
 let hapusId = null, hapusTimer = null, sudahMuat = false, kalender = 'masehi';
+let tampilan = 'tabel';
 let statusAkhir = {key: 'sf_memuat', vars: {}, bad: false};
 
 const $ = id => document.getElementById(id);
@@ -560,6 +604,13 @@ function render() {
     }
     tb.append(tr);
   }
+  // Tampilan kartu
+  const kw = $('kartuWrap');
+  kw.replaceChildren();
+  for (const r of daftar) kw.append(buatKartu(r));
+  $('tablewrap').hidden = tampilan !== 'tabel';
+  kw.hidden = tampilan !== 'kartu';
+
   $('jumlah').textContent = t('jumlah', {n: daftar.length, m: rows.length});
   $('kosong').hidden = !sudahMuat || rows.length > 0;
   const hari = hariIni(), bulan = hari.slice(0, 7);
@@ -570,6 +621,79 @@ function render() {
   $('kpiTotal').textContent = rows.length;
   $('kpiHariIni').textContent = jumlahHariIni;
   $('kpiBulanIni').textContent = jumlahBulanIni;
+}
+
+// Ikon kecil (memakai gambar ik-*.png yang sama dengan formulir)
+function ikonEl(kelas) {
+  const i = document.createElement('i');
+  i.className = 'ikon-f ' + kelas;
+  i.setAttribute('aria-hidden', 'true');
+  return i;
+}
+
+function buatKartu(r) {
+  const art = document.createElement('article');
+  art.className = 'kartu';
+  const punya = r.dokumentasi && r.dokumentasi.startsWith('https://');
+  const iso = normalTanggal(r.tanggal);
+
+  // Baris atas: tujuan (kiri) dan status dokumentasi (kanan)
+  const atas = document.createElement('div'); atas.className = 'kartu-atas';
+  if (r.tujuan) { const c = document.createElement('span'); c.className = 'chip'; c.append(ikonEl('ik-tujuan'), r.tujuan); atas.append(c); }
+  const status = document.createElement('span');
+  status.className = 'pill pill-status ' + (punya ? 'pill-ok' : 'pill-netral');
+  status.textContent = punya ? t('dok_ada') : t('dok_tidak');
+  atas.append(status);
+
+  // Judul dan instansi
+  const judul = document.createElement('h3'); judul.append(ikonEl('ik-nama'), namaTampil(r) || '–');
+  const sub = document.createElement('div'); sub.className = 'kartu-sub'; sub.append(ikonEl('ik-instansi'), r.instansi || '–');
+  const garis = document.createElement('div'); garis.className = 'kartu-garis';
+
+  // Tanggal Masehi (kiri) dan Hijriah (kanan)
+  const meta = document.createElement('div'); meta.className = 'kartu-meta';
+  const kiri = document.createElement('div');
+  const isiTgl = document.createElement('div');
+  const masehi = document.createElement('div'); masehi.className = 'tgl-masehi'; masehi.textContent = iso ? formatMasehi(iso) : '–';
+  isiTgl.append(masehi);
+  kiri.append(ikonEl('ik-tanggal'), isiTgl);
+  const hijri = document.createElement('span'); hijri.className = 'pill pill-hijri';
+  hijri.textContent = iso ? teksHijri(iso) : '';
+  meta.append(kiri, hijri);
+
+  // Kontak
+  const kontak = document.createElement('div'); kontak.className = 'kartu-baris';
+  const hp = document.createElement('div'); hp.append(ikonEl('ik-hp'), r.hp || '–');
+  const email = document.createElement('div'); email.append(ikonEl('ik-email'), r.email || '–');
+  kontak.append(hp, email);
+
+  // Kaki: aksi admin (kiri) dan tautan dokumentasi (kanan)
+  const kaki = document.createElement('div'); kaki.className = 'kartu-kaki';
+  if (bisaUbah) {
+    const aksi = document.createElement('div'); aksi.className = 'aksi';
+    const ubah = document.createElement('button'); ubah.type = 'button'; ubah.className = 'small'; ubah.textContent = t('ubah');
+    ubah.onclick = () => isiForm(r);
+    const hapus = document.createElement('button'); hapus.type = 'button'; hapus.className = 'small danger';
+    hapus.textContent = hapusId === r.id ? t('yakin_hapus') : t('hapus');
+    hapus.onclick = () => klikHapus(r.id);
+    aksi.append(ubah, hapus);
+    kaki.append(aksi);
+  }
+  if (punya) {
+    const a = document.createElement('a'); a.href = r.dokumentasi; a.target = '_blank'; a.rel = 'noopener'; a.className = 'link kartu-link';
+    a.append(ikonEl('ik-link'), t('buka_file'));
+    kaki.append(a);
+  }
+
+  art.append(atas, judul, sub, garis, meta, kontak, kaki);
+  return art;
+}
+
+function terapkanTampilan(v) {
+  tampilan = v === 'kartu' ? 'kartu' : 'tabel';
+  document.querySelectorAll('[data-tampilan]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tampilan === tampilan)));
+  try { localStorage.setItem('rekap-tampilan', tampilan); } catch (e) {}
+  render();
 }
 
 // ====== KOMUNIKASI DENGAN GOOGLE SHEET ======
@@ -798,6 +922,9 @@ $('formSandi').addEventListener('submit', async e => {
   terapkanMode();
   renderStatus();
 })();
+document.querySelectorAll('[data-tampilan]').forEach(b => b.addEventListener('click', () => terapkanTampilan(b.dataset.tampilan)));
+try { tampilan = localStorage.getItem('rekap-tampilan') === 'kartu' ? 'kartu' : 'tabel'; } catch (e) {}
+terapkanTampilan(tampilan);
 muat().catch(() => setStatus('sf_gagal', {}, true));
 setInterval(() => muat().catch(() => {}), 30000);
 </script>
