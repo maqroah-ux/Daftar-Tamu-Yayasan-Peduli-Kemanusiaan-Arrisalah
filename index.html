@@ -6,6 +6,7 @@
 <title>Daftar Tamu Yayasan Peduli Kemanusiaan Arrisalah</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
+@font-face{font-family:"Hacen Saudi Arabia";src:url("fonts/Hacen-Saudi-Arabia-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Amiri";src:url("fonts/amiri-arabic-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
 @font-face{font-family:"Amiri";src:url("fonts/amiri-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Amiri";src:url("fonts/amiri-arabic-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
@@ -37,7 +38,7 @@
   --accent:#ffffff;--accent-fg:#124103;--hi:#1d2c21;--hdr:#c5bebe;--hdr-fg:#124103;
   --danger:#f0a095;--ok:#b8e0b0;--bar:#ffffff;--bar-fg:#124103;color-scheme:dark;
 }
-html[lang="ar"]{--display:"Amiri",Tahoma,sans-serif;--body:"Amiri",Tahoma,sans-serif}
+html[lang="ar"]{--display:"Hacen Saudi Arabia","Amiri",Tahoma,sans-serif;--body:"Hacen Saudi Arabia","Amiri",Tahoma,sans-serif}
 html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] .angka strong,html[lang="ar"] .tgl-masehi,html[lang="ar"] button,html[lang="ar"] th{font-weight:700}
 html[lang="ar"] .tgl-hijri,html[lang="ar"] .subjudul{font-weight:400}
 *{box-sizing:border-box}
@@ -124,6 +125,7 @@ td.acts button{margin-inline-end:4px}
 .ik-hp{--m:url("ik-hp.png")}
 .ik-email{--m:url("ik-email.png")}
 .ik-tujuan{--m:url("ik-tujuan.png")}
+.ik-profesi{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='7' width='18' height='13' rx='2'/%3E%3Cpath d='M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18'/%3E%3C/svg%3E")}
 .ik-tanggal{--m:url("ik-tanggal.png")}
 .ik-link{--m:url("ik-link.png")}
 .ik-excel{--m:url("ik-excel.png")}
@@ -285,6 +287,8 @@ td.acts button{margin-inline-end:4px}
           <label><span><i class="ikon-f ik-nama" aria-hidden="true"></i><span data-i18n="f_nama_ar"></span></span><input id="f-nama_ar" dir="rtl" autocomplete="off"></label>
           <label><span><i class="ikon-f ik-instansi" aria-hidden="true"></i><span data-i18n="f_instansi"></span></span><input id="f-instansi" autocomplete="off"></label>
           <label><span><i class="ikon-f ik-instansi" aria-hidden="true"></i><span data-i18n="f_instansi_ar"></span></span><input id="f-instansi_ar" dir="rtl" autocomplete="off"></label>
+          <label><span><i class="ikon-f ik-profesi" aria-hidden="true"></i><span data-i18n="f_profesi"></span></span><input id="f-profesi" autocomplete="off"></label>
+          <label><span><i class="ikon-f ik-profesi" aria-hidden="true"></i><span data-i18n="f_profesi_ar"></span></span><input id="f-profesi_ar" dir="rtl" autocomplete="off"></label>
           <label><span><i class="ikon-f ik-hp" aria-hidden="true"></i><span data-i18n="f_hp"></span></span><input id="f-hp" type="tel" inputmode="tel" autocomplete="off"></label>
           <label><span><i class="ikon-f ik-email" aria-hidden="true"></i><span data-i18n="f_email"></span></span><input id="f-email" type="email" autocomplete="off"></label>
           <label><span><i class="ikon-f ik-tujuan" aria-hidden="true"></i><span data-i18n="f_tujuan"></span></span><input id="f-tujuan" autocomplete="off"></label>
@@ -328,7 +332,7 @@ td.acts button{margin-inline-end:4px}
         <table>
           <thead>
             <tr>
-              <th data-i18n="th_tanggal"></th><th data-i18n="th_nama"></th><th data-i18n="th_instansi"></th><th data-i18n="th_hp"></th><th data-i18n="th_email"></th>
+              <th data-i18n="th_tanggal"></th><th data-i18n="th_nama"></th><th data-i18n="th_instansi"></th><th data-i18n="th_profesi"></th><th data-i18n="th_hp"></th><th data-i18n="th_email"></th>
               <th data-i18n="th_tujuan"></th><th data-i18n="th_dok"></th><th id="thAksi" data-i18n="th_aksi" hidden></th>
             </tr>
           </thead>
@@ -367,7 +371,7 @@ td.acts button{margin-inline-end:4px}
 // ====== KONFIGURASI ======
 const API_URL = 'https://script.google.com/macros/s/AKfycby-tp2jvmFIF63WrqH0BZKz-Q-WaOcxM2DY5w75W-DBPiGHYEXXulv5Yp1JVbqf-Y9Q9Q/exec';
 const KUNCI_SESI = 'rekap-admin-sesi';
-const KOLOM = ['nama', 'nama_ar', 'instansi', 'instansi_ar', 'hp', 'email', 'tujuan', 'tujuan_ar', 'tanggal', 'dokumentasi'];
+const KOLOM = ['nama', 'nama_ar', 'instansi', 'instansi_ar', 'profesi', 'profesi_ar', 'hp', 'email', 'tujuan', 'tujuan_ar', 'tanggal', 'dokumentasi'];
 const fmtHijri = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {day:'numeric', month:'numeric', year:'numeric', timeZone:'UTC'});
 
 // ====== KAMUS TEKS ======
@@ -383,14 +387,14 @@ const KAMUS = {
     cari_ph: 'Cari nama, instansi, atau tujuan', cari_aria: 'Cari tamu', filter_aria: 'Filter tanggal kunjungan',
     hapus_filter: 'Hapus filter',
     form_judul: 'Catat tamu',
-    f_nama: 'Nama', f_nama_ar: 'Nama dalam bahasa Arab', f_instansi: 'Instansi', f_instansi_ar: 'Instansi dalam bahasa Arab', f_hp: 'Nomor HP', f_email: 'Email', f_tujuan: 'Tujuan kunjungan', f_tujuan_ar: 'Tujuan kunjungan dalam bahasa Arab',
+    f_nama: 'Nama', f_nama_ar: 'Nama dalam bahasa Arab', f_instansi: 'Instansi', f_instansi_ar: 'Instansi dalam bahasa Arab', f_profesi: 'Profesi', f_profesi_ar: 'Profesi dalam bahasa Arab', f_hp: 'Nomor HP', f_email: 'Email', f_tujuan: 'Tujuan kunjungan', f_tujuan_ar: 'Tujuan kunjungan dalam bahasa Arab',
     f_tanggal: 'Tanggal kunjungan', kal_masehi: 'Masehi', kal_hijriah: 'Hijriah', aria_kal: 'Pilih jenis kalender',
     aria_tgl_masehi: 'Tanggal Masehi', aria_hari: 'Hari Hijriah', aria_bulan: 'Bulan Hijriah', aria_tahun: 'Tahun Hijriah',
     ph_hari: 'Hari', ph_tahun: 'Tahun',
     f_dokumentasi: 'Link file dokumentasi', ph_url: 'https://…',
     simpan: 'Simpan tamu', perbarui: 'Perbarui tamu', batal_ubah: 'Batal ubah',
     dok_ada: 'Ada dokumentasi', dok_tidak: 'Tanpa dokumentasi', rekap: 'Rekap', tampilan_aria: 'Pilih tampilan', tampilan_tabel: 'Tabel', tampilan_kartu: 'Kartu', th_aksi: 'Aksi', th_tanggal: 'Tanggal', th_nama: 'Nama', th_instansi: 'Instansi',
-    th_hp: 'Nomor HP', th_email: 'Email', th_tujuan: 'Tujuan kunjungan', th_dok: 'Dokumentasi',
+    th_profesi: 'Profesi', th_hp: 'Nomor HP', th_email: 'Email', th_tujuan: 'Tujuan kunjungan', th_dok: 'Dokumentasi',
     kosong_judul: 'Belum ada tamu tercatat',
     kosong_admin: 'Isi formulir di atas lalu tekan “Simpan tamu”. Data langsung terlihat oleh rekan lain.',
     kosong_pengunjung: 'Belum ada data yang dicatat admin.',
@@ -425,14 +429,14 @@ const KAMUS = {
     cari_ph: 'ابحث بالاسم أو الجهة أو الغرض', cari_aria: 'البحث عن ضيف', filter_aria: 'تصفية حسب تاريخ الزيارة',
     hapus_filter: 'مسح التصفية',
     form_judul: 'تسجيل ضيف',
-    f_nama: 'الاسم', f_nama_ar: 'الاسم بالعربية', f_instansi: 'الجهة', f_instansi_ar: 'الجهة بالعربية', f_hp: 'رقم الجوال', f_email: 'البريد الإلكتروني', f_tujuan: 'غرض الزيارة', f_tujuan_ar: 'غرض الزيارة بالعربية',
+    f_nama: 'الاسم', f_nama_ar: 'الاسم بالعربية', f_instansi: 'الجهة', f_instansi_ar: 'الجهة بالعربية', f_profesi: 'المهنة', f_profesi_ar: 'المهنة بالعربية', f_hp: 'رقم الجوال', f_email: 'البريد الإلكتروني', f_tujuan: 'غرض الزيارة', f_tujuan_ar: 'غرض الزيارة بالعربية',
     f_tanggal: 'تاريخ الزيارة', kal_masehi: 'ميلادي', kal_hijriah: 'هجري', aria_kal: 'اختيار نوع التقويم',
     aria_tgl_masehi: 'التاريخ الميلادي', aria_hari: 'اليوم الهجري', aria_bulan: 'الشهر الهجري', aria_tahun: 'السنة الهجرية',
     ph_hari: 'اليوم', ph_tahun: 'السنة',
     f_dokumentasi: 'رابط ملف التوثيق', ph_url: 'https://…',
     simpan: 'حفظ الضيف', perbarui: 'تحديث الضيف', batal_ubah: 'إلغاء التعديل',
     dok_ada: 'يوجد توثيق', dok_tidak: 'بدون توثيق', rekap: 'السجل', tampilan_aria: 'اختيار العرض', tampilan_tabel: 'جدول', tampilan_kartu: 'بطاقات', th_aksi: 'الإجراءات', th_tanggal: 'التاريخ', th_nama: 'الاسم', th_instansi: 'الجهة',
-    th_hp: 'رقم الجوال', th_email: 'البريد الإلكتروني', th_tujuan: 'غرض الزيارة', th_dok: 'التوثيق',
+    th_profesi: 'المهنة', th_hp: 'رقم الجوال', th_email: 'البريد الإلكتروني', th_tujuan: 'غرض الزيارة', th_dok: 'التوثيق',
     kosong_judul: 'لا يوجد ضيوف مسجلون بعد',
     kosong_admin: 'املأ النموذج أعلاه ثم اضغط «حفظ الضيف». ستظهر البيانات مباشرةً لبقية الزملاء.',
     kosong_pengunjung: 'لم تُسجَّل أي بيانات بعد.',
@@ -568,11 +572,12 @@ function ambilDaftar() {
   const tgl = $('filterTgl').value;
   return rows
     .filter(r => (!tgl || r.tanggal === tgl) &&
-      (!q || [r.nama, r.nama_ar, r.instansi, r.instansi_ar, r.tujuan, r.tujuan_ar].some(v => (v || '').toLowerCase().includes(q))))
+      (!q || [r.nama, r.nama_ar, r.instansi, r.instansi_ar, r.profesi, r.profesi_ar, r.tujuan, r.tujuan_ar].some(v => (v || '').toLowerCase().includes(q))))
     .sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || '') || (a.nama || '').localeCompare(b.nama || ''));
 }
 function instansiTampil(r) { return bahasa === 'ar' ? (r.instansi_ar || r.instansi) : r.instansi; }
 function tujuanTampil(r) { return bahasa === 'ar' ? (r.tujuan_ar || r.tujuan) : r.tujuan; }
+function profesiTampil(r) { return bahasa === 'ar' ? (r.profesi_ar || r.profesi) : r.profesi; }
 // Nama yang tampil mengikuti bahasa halaman
 function namaTampil(r) {
   return bahasa === 'ar' ? (r.nama_ar || r.nama) : r.nama;
@@ -598,7 +603,7 @@ function render() {
       const a = document.createElement('a'); a.href = r.dokumentasi; a.target = '_blank'; a.rel = 'noopener'; a.className = 'link'; a.textContent = t('buka_file');
       tdDok.append(a);
     } else tdDok.textContent = r.dokumentasi || '–';
-    tr.append(tglCell(r), tulis(namaTampil(r)), tulis(instansiTampil(r)), tulis(r.hp, 'num'), tulis(r.email), tulis(tujuanTampil(r)), tdDok);
+    tr.append(tglCell(r), tulis(namaTampil(r)), tulis(instansiTampil(r)), tulis(profesiTampil(r)), tulis(r.hp, 'num'), tulis(r.email), tulis(tujuanTampil(r)), tdDok);
     if (bisaUbah) {
       const tdAksi = document.createElement('td'); tdAksi.className = 'acts';
       const ubah = document.createElement('button'); ubah.type = 'button'; ubah.className = 'small'; ubah.textContent = t('ubah');
@@ -692,7 +697,10 @@ function buatKartu(r) {
     kaki.append(a);
   }
 
-  art.append(atas, judul, sub, garis, meta, kontak, kaki);
+  if (profesiTampil(r)) {
+    const prof = document.createElement('div'); prof.className = 'kartu-sub'; prof.append(ikonEl('ik-profesi'), profesiTampil(r));
+    art.append(atas, judul, sub, prof, garis, meta, kontak, kaki);
+  } else art.append(atas, judul, sub, garis, meta, kontak, kaki);
   return art;
 }
 
@@ -758,9 +766,9 @@ async function klikHapus(id) {
 
 async function salinTabel() {
   const daftar = ambilDaftar();
-  const header = [t('th_tanggal'), t('th_nama'), t('th_instansi'), t('th_hp'), t('th_email'), t('th_tujuan'), t('th_dok')];
+  const header = [t('th_tanggal'), t('th_nama'), t('th_instansi'), t('th_profesi'), t('th_hp'), t('th_email'), t('th_tujuan'), t('th_dok')];
   const baris = [header.join('\t')];
-  for (const r of daftar) baris.push([r.tanggal, namaTampil(r), instansiTampil(r), r.hp, r.email, tujuanTampil(r), r.dokumentasi].map(v => (v || '').replace(/\s+/g, ' ')).join('\t'));
+  for (const r of daftar) baris.push([r.tanggal, namaTampil(r), instansiTampil(r), profesiTampil(r), r.hp, r.email, tujuanTampil(r), r.dokumentasi].map(v => (v || '').replace(/\s+/g, ' ')).join('\t'));
   const pesan = $('salinMsg');
   try {
     await navigator.clipboard.writeText(baris.join('\n'));
